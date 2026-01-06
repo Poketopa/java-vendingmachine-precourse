@@ -1,4 +1,28 @@
 package vendingmachine.util;
 
+import vendingmachine.domain.Change;
+import vendingmachine.domain.Item;
+import vendingmachine.domain.ItemRepository;
+import vendingmachine.view.InputView;
+import vendingmachine.view.OutputView;
+
 public class BuyingOperator {
+    public static void operate(int money, InputView inputView, OutputView outputView){
+        int minValue = ItemRepository.findMinValue();
+
+        while(money >= minValue
+        && ItemRepository.isItemRemain()){
+            outputView.printRemainMoney(money);
+            String buyItemName = inputView.inputBuyItem();
+
+            Item item = ItemRepository.getItem(buyItemName);
+            item.buy();
+            money -= item.getPrice();
+        }
+
+        Change.setMap();
+        Change.getChange(money);
+
+        outputView.printResult(money);
+    }
 }
