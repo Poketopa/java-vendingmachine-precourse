@@ -16,6 +16,14 @@ public class InputView {
     }
 
     public int inputMoney(){
+        try{
+            return getMoney();
+        } catch(Exception e){
+            throw new IllegalArgumentException();
+        }
+    }
+
+    private static int getMoney() {
         System.out.println("투입 금액을 입력해 주세요.");
         int input =  Integer.parseInt(Console.readLine());
         System.out.println();

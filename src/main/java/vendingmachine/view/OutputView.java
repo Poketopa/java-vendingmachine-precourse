@@ -25,4 +25,12 @@ public class OutputView {
             System.out.println(coin.getAmount() + "원 - " + Change.get(coin) + "개");
         }
     }
+
+    public void printVendingMachineMoneyError(){
+        System.out.println("[ERROR] 자판기가 가진 금액은 10으로 나누어 떨어지는 자연수여야 합니다.");
+    }
+
+    public void printItemParseError(){
+        System.out.println("[ERROR] 잘못된 입력 포맷입니다.");
+    }
 }
