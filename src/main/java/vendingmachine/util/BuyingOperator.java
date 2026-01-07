@@ -1,13 +1,15 @@
 package vendingmachine.util;
 
+import java.util.Map;
 import vendingmachine.domain.Change;
+import vendingmachine.domain.Coin;
 import vendingmachine.domain.Item;
 import vendingmachine.domain.ItemRepository;
 import vendingmachine.view.InputView;
 import vendingmachine.view.OutputView;
 
 public class BuyingOperator {
-    public static void operate(int money, InputView inputView, OutputView outputView){
+    public static void operate(int money, InputView inputView, OutputView outputView, Map<Coin, Integer> map){
         int minValue = ItemRepository.findMinValue();
 
         while(money >= minValue
@@ -21,7 +23,7 @@ public class BuyingOperator {
         }
 
         Change.setMap();
-        Change.getChange(money);
+        Change.getChange(money, map);
 
         outputView.printResult(money);
     }
