@@ -10,15 +10,21 @@ public class InputView {
 
     public String inputItems(){
         System.out.println("상품명과 가격, 수량을 입력해 주세요.");
-        return Console.readLine();
+        String input = Console.readLine();
+        System.out.println();
+        return input;
     }
 
     public int inputMoney(){
         System.out.println("투입 금액을 입력해 주세요.");
-        return Integer.parseInt(Console.readLine());
+        int input =  Integer.parseInt(Console.readLine());
+        System.out.println();
+        return input;
     }
 
     public String inputBuyItem(){
-        return Console.readLine();
+        String input =  Console.readLine();
+        System.out.println();
+        return input;
     }
 }
