@@ -4,24 +4,26 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Change {
-    private static Map<Coin, Integer> map = new HashMap<>();
+    private static Map<Coin, Integer> changeMap = new HashMap<>();
 
     public static void setMap(){
         for(Coin coin : Coin.values()){
-            map.put(coin, 0);
+            changeMap.put(coin, 0);
         }
     }
 
-    public static void getChange(int money){
+    public static void getChange(int money, Map<Coin, Integer> map){
         for(Coin coin : Coin.values()){
-            while(money - coin.getAmount() >= 0){
-                map.put(coin, map.get(coin) + 1);
+            while(money - coin.getAmount() >= 0
+            && map.get(coin) > 0){
+                map.put(coin, map.get(coin) - 1);
+                changeMap.put(coin, changeMap.get(coin) + 1);
                 money -= coin.getAmount();
             }
         }
     }
 
     public static int get(Coin coin){
-        return map.get(coin);
+        return changeMap.get(coin);
     }
 }
