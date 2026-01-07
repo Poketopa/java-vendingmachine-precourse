@@ -38,6 +38,6 @@ public class VendingMachineController {
 
         int inputMoney = inputView.inputMoney();
 
-        BuyingOperator.operate(inputMoney, inputView, outputView);
+        BuyingOperator.operate(inputMoney, inputView, outputView, map);
     }
 }
