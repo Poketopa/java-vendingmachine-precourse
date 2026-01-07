@@ -14,13 +14,18 @@ public class Change {
 
     public static void getChange(int money, Map<Coin, Integer> map){
         for(Coin coin : Coin.values()){
-            while(money - coin.getAmount() >= 0
-            && map.get(coin) > 0){
-                map.put(coin, map.get(coin) - 1);
-                changeMap.put(coin, changeMap.get(coin) + 1);
-                money -= coin.getAmount();
-            }
+            money = getMoney(money, map, coin);
         }
+    }
+
+    private static int getMoney(int money, Map<Coin, Integer> map, Coin coin) {
+        while(money - coin.getAmount() >= 0
+        && map.get(coin) > 0){
+            map.put(coin, map.get(coin) - 1);
+            changeMap.put(coin, changeMap.get(coin) + 1);
+            money -= coin.getAmount();
+        }
+        return money;
     }
 
     public static int get(Coin coin){
