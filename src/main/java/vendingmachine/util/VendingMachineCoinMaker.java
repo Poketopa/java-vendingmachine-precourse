@@ -15,13 +15,22 @@ public class VendingMachineCoinMaker {
             coinList.add(coin.getAmount());
         }
         while(money > 0){
-            int addCoin = Randoms.pickNumberInList(coinList);
-            money -= addCoin;
-            for(Coin coin : Coin.values()){
-                if(coin.getAmount() == addCoin){
-                    map.put(coin, map.get(coin) + 1);
-                }
-            }
+            money = getMoney(map, money, coinList);
+        }
+    }
+
+    private static int getMoney(Map<Coin, Integer> map, int money, List<Integer> coinList) {
+        int addCoin = Randoms.pickNumberInList(coinList);
+        money -= addCoin;
+        for(Coin coin : Coin.values()){
+            checkCoin(map, coin, addCoin);
+        }
+        return money;
+    }
+
+    private static void checkCoin(Map<Coin, Integer> map, Coin coin, int addCoin) {
+        if(coin.getAmount() == addCoin){
+            map.put(coin, map.get(coin) + 1);
         }
     }
 }

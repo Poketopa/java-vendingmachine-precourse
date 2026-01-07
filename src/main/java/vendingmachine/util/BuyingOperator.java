@@ -12,6 +12,15 @@ public class BuyingOperator {
     public static void operate(int money, InputView inputView, OutputView outputView, Map<Coin, Integer> map){
         int minValue = ItemRepository.findMinValue();
 
+        money = getMoney(money, inputView, outputView, minValue);
+
+        Change.setMap();
+        Change.getChange(money, map);
+
+        outputView.printResult(money);
+    }
+
+    private static int getMoney(int money, InputView inputView, OutputView outputView, int minValue) {
         while(money >= minValue
         && ItemRepository.isItemRemain()){
             outputView.printRemainMoney(money);
@@ -21,10 +30,6 @@ public class BuyingOperator {
             item.buy();
             money -= item.getPrice();
         }
-
-        Change.setMap();
-        Change.getChange(money, map);
-
-        outputView.printResult(money);
+        return money;
     }
 }
